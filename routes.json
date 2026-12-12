@@ -1,0 +1,1 @@
+{"updated": "2026-12-12", "source": "국토교통부 TAGO 이천시(31210) 노선목록·정류소목록", "note": "노선별 경유 정류소 순서(getRouteAcctoThrghSttnList)는 TAGO 일일 요청 한도 때문에 호출하지 않아 비어 있습니다. 노선도·정류장 지도는 실시간 조회로 채웁니다.", "routes": []}
