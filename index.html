@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이천시 생활정보 | 야간병원·약국 379곳 · 시내버스 117노선 · 아이랑 갈만한곳·축제 한 장에</title>
-<meta name="description" content="이천 병의원·약국 379곳(약국 111), 마트·편의·전통시장 441곳, 운동·체육 302곳, 놀이터·공원·키즈카페 21곳, 이천시청에서 차로 3시간 이내 아이 나들이 42곳(1시간 29·1~2시간 9·2~3시간 2), 12월~2월 축제·공연·전시 14건, 12월 할인 브랜드 28개, 이천 시내버스 117개 노선 시간표·실시간 도착까지 한 페이지에.">
+<meta name="description" content="이천 병의원·약국 379곳(약국 111), 마트·편의·전통시장 441곳, 운동·체육 302곳, 놀이터·공원·키즈카페 21곳, 이천시청에서 차로 3시간 이내 아이 나들이 42곳(1시간 29·1~2시간 9·2~3시간 4), 12월~2월 축제·공연·전시 14건, 12월 할인 브랜드 28개, 이천 시내버스 117개 노선 시간표·실시간 도착까지 한 페이지에.">
 <meta name="keywords" content="이천, 이천시, 창전동, 중리동, 관고동, 증포동, 갈산동, 송정동, 안흥동, 부발읍, 장호원읍, 마장면, 신둔면, 백사면, 대월면, 호법면, 모가면, 설성면, 율면, 설봉공원, 이천시립박물관, 이천세라피아, 월전미술관, 예스파크, 별빛정원우주, 덕평공룡수목원, 테르메덴, 시몬스테라스, 사기막골, 도자기축제, 이천 야간병원, 이천 소아과, 이천 약국, 이천 시내버스, 이천 버스 시간표, 이천 축제, 이천 키즈카페, 이천 마트 휴무일, 이천 나들이, 이천 가볼만한곳">
 <meta name="theme-color" content="#f5f6f2">
 <meta property="og:type" content="website">
@@ -1527,6 +1527,21 @@ body.lock{overflow:hidden}
 /* ── 상단 업데이트 문구 숨김·푸터 표기 — 2026-12-11 ── */
 .countbar{display:none!important}
 footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2);letter-spacing:-.01em}
+
+/* ── 읍·면·동 필터: 메인 탭과 같은 둥근 필 버튼 (2026-12-13 추가) ── */
+.townrow{display:flex;flex-wrap:nowrap;align-items:center;gap:6px;margin:10px 0 2px;padding:2px 0 4px;
+  overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;
+  scroll-snap-type:x proximity}
+.townrow::-webkit-scrollbar{display:none}
+.townrow button{appearance:none;-webkit-appearance:none;flex:0 0 auto;white-space:nowrap;scroll-snap-align:start;
+  border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink2);
+  font:inherit;font-size:12.8px;font-weight:700;letter-spacing:-.02em;line-height:1.15;padding:7px 13px;cursor:pointer;
+  box-shadow:0 1px 1px rgba(22,33,28,.03);transition:background .16s,border-color .16s,color .16s,box-shadow .16s}
+@media(hover:hover){.townrow button:hover{border-color:#ccd5cd;background:#fcfcf9}}
+.townrow button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff;
+  box-shadow:0 6px 16px rgba(31,107,82,.24)}
+.townrow button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+@media (max-width:420px){.townrow button{font-size:12.2px;padding:7px 11px}}
 </style>
 </head>
 <body>
@@ -1547,8 +1562,8 @@ footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2)
         <button class="install hero-install" id="installBtn" type="button" aria-label="홈 화면에 추가"><span class="hi-ic" aria-hidden="true">📲</span><span class="hi-tx">홈 화면 추가</span><span class="hi-st" aria-hidden="true">설치</span></button>
       </div>
       <div class="hero-hubrow">
-        <a class="hero-hub" href="https://seosan-info.github.io/" data-hub-back="https://seosan-info.github.io/" aria-label="통합생활정보 전체로 이동">
-          <span class="hb-ic" aria-hidden="true">🏠</span><span class="hb-tx">통합생활정보 전체</span><span class="hb-ar" aria-hidden="true">→</span>
+        <a class="hero-hub" href="/gyeonggi/?me=1" data-hub-back="https://seosan-info.github.io/gyeonggi/" aria-label="경기 통합생활정보로 이동">
+          <span class="hb-ic" aria-hidden="true">🏠</span><span class="hb-tx">경기 통합생활정보</span><span class="hb-ar" aria-hidden="true">→</span>
         </a>
         <div class="favwrap">
           <button class="favstar" id="favstar" type="button" aria-pressed="false" aria-label="즐겨찾기 보기"><span class="fs-ic" aria-hidden="true">☆</span><span class="fs-n" id="favstarn">0</span></button>
@@ -1576,7 +1591,33 @@ footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2)
       </div>
     </div>
     <div class="tabs" id="tabs" role="tablist" aria-label="큰 분류"></div>
-    
+    <div class="townrow" id="townrow" role="group" aria-label="읍·면·동 선택">
+      <button type="button" data-town="all" aria-pressed="true">전체</button>
+      <button type="button" data-town="부발읍" aria-pressed="false">부발읍</button>
+      <button type="button" data-town="마장면" aria-pressed="false">마장면</button>
+      <button type="button" data-town="창전동" aria-pressed="false">창전동</button>
+      <button type="button" data-town="증포동" aria-pressed="false">증포동</button>
+      <button type="button" data-town="장호원읍" aria-pressed="false">장호원읍</button>
+      <button type="button" data-town="중리동" aria-pressed="false">중리동</button>
+      <button type="button" data-town="대월면" aria-pressed="false">대월면</button>
+      <button type="button" data-town="송정동" aria-pressed="false">송정동</button>
+      <button type="button" data-town="신둔면" aria-pressed="false">신둔면</button>
+      <button type="button" data-town="갈산동" aria-pressed="false">갈산동</button>
+      <button type="button" data-town="백사면" aria-pressed="false">백사면</button>
+      <button type="button" data-town="관고동" aria-pressed="false">관고동</button>
+      <button type="button" data-town="안흥동" aria-pressed="false">안흥동</button>
+      <button type="button" data-town="모가면" aria-pressed="false">모가면</button>
+      <button type="button" data-town="호법면" aria-pressed="false">호법면</button>
+      <button type="button" data-town="사음동" aria-pressed="false">사음동</button>
+      <button type="button" data-town="설성면" aria-pressed="false">설성면</button>
+      <button type="button" data-town="고담동" aria-pressed="false">고담동</button>
+      <button type="button" data-town="단월동" aria-pressed="false">단월동</button>
+      <button type="button" data-town="율면" aria-pressed="false">율면</button>
+      <button type="button" data-town="장록동" aria-pressed="false">장록동</button>
+      <button type="button" data-town="대포동" aria-pressed="false">대포동</button>
+      <button type="button" data-town="증일동" aria-pressed="false">증일동</button>
+      <button type="button" data-town="진리동" aria-pressed="false">진리동</button>
+    </div>
   </div>
 </div>
 
